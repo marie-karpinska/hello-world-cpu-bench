@@ -1,0 +1,15 @@
+{
+  "tests": [
+    {
+      "name": "basic_test",
+      "input": {
+        "name": "John Doe"
+      },
+      "timeout": 10000
+    }
+  ],
+  "config": {
+    "runsOn": "CPU",
+    "cpuFlavor": "cpu3c-2-4"
+  }
+}
