@@ -1,4 +1,5 @@
 FROM runpod/base:0.6.3-cuda11.8.0
+RUN echo "bench cold run 03" > /bench_run
 
 # Set python3.11 as the default python
 RUN ln -sf $(which python3.11) /usr/local/bin/python && \
