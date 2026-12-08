@@ -10,6 +10,6 @@
   ],
   "config": {
     "runsOn": "CPU",
-    "cpuFlavor": "cpu3c-2-4"
+    "cpuFlavor": "cpu5c-2-4"
   }
 }
