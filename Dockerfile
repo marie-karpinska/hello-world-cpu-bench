@@ -1,15 +1,14 @@
-FROM runpod/base:0.6.3-cuda11.8.0
+FROM runpod/queue:py3.11-latest
 
-# Set python3.11 as the default python
-RUN ln -sf $(which python3.11) /usr/local/bin/python && \
-    ln -sf $(which python3.11) /usr/local/bin/python3
+RUN echo "bench queue run 24" > /bench_run
 
-# Install dependencies
+
+# Install dependencies (runpod is already in the base image)
 COPY requirements.txt /requirements.txt
-RUN uv pip install --upgrade -r /requirements.txt --no-cache-dir --system
+RUN pip install --no-cache-dir -r /requirements.txt
 
 # Add files
-ADD handler.py .
+COPY handler.py /handler.py
 
 # Run the handler
-CMD python -u /handler.py
+CMD ["python", "-u", "/handler.py"]
